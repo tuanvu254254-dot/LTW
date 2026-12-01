@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>241A010778bt23</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #f4f4f4;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .info {
+            font-size: 20px;
+            margin: 15px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1976D2;
+        }
+
+        #arena {
+            width: 600px;
+            height: 400px;
+            margin: 20px auto;
+            border: 2px solid #333;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #dbeafe, #93c5fd);
+        }
+
+        #target {
+            width: 40px;
+            height: 40px;
+            background: red;
+            border-radius: 50%;
+            position: absolute;
+            cursor: pointer;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Game Kiểm Tra Tốc Độ Phản Xạ</h1>
+
+    <div class="info">
+        Điểm: <span id="score">0</span> |
+        Thời gian: <span id="time">30</span>s
+    </div>
+
+    <button id="startBtn">Bắt đầu trò chơi</button>
+
+    <div id="arena">
+        <div id="target"></div>
+    </div>
+
+    <script>
+        const arena = document.getElementById('arena');
+        const target = document.getElementById('target');
+        const scoreDisplay = document.getElementById('score');
+        const timeDisplay = document.getElementById('time');
+        const startBtn = document.getElementById('startBtn');
+
+        let score = 0;
+        let timeLeft = 30;
+        let moveInterval;
+        let countdownInterval;
+        let playing = false;
+
+        function randomPosition() {
+            const maxX = arena.clientWidth - target.offsetWidth;
+            const maxY = arena.clientHeight - target.offsetHeight;
+
+            const left = Math.floor(Math.random() * maxX);
+            const top = Math.floor(Math.random() * maxY);
+
+            target.style.left = left + "px";
+            target.style.top = top + "px";
+        }
+
+        function startGame() {
+            score = 0;
+            timeLeft = 30;
+            playing = true;
+
+            scoreDisplay.textContent = score;
+            timeDisplay.textContent = timeLeft;
+
+            target.style.display = "block";
+
+            randomPosition();
+
+            clearInterval(moveInterval);
+            clearInterval(countdownInterval);
+
+            moveInterval = setInterval(randomPosition, 1000);
+
+            countdownInterval = setInterval(() => {
+                timeLeft--;
+                timeDisplay.textContent = timeLeft;
+
+                if (timeLeft <= 0) {
+                    endGame();
+                }
+            }, 1000);
+        }
+
+        function endGame() {
+            playing = false;
+
+            clearInterval(moveInterval);
+            clearInterval(countdownInterval);
+
+            target.style.display = "none";
+
+            alert("Hết giờ! Bạn đạt được " + score + " điểm.");
+        }
+
+        target.addEventListener("click", () => {
+            if (!playing) return;
+
+            score++;
+            scoreDisplay.textContent = score;
+
+            randomPosition();
+        });
+
+        startBtn.addEventListener("click", startGame);
+    </script>
+
+</body>
+</html>
